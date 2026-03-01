@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>IVG SURVEY - Master Tool</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body { font-family: 'Segoe UI', Arial; background: #e9edf2; padding: 20px; }
+    .container { max-width: 750px; margin: auto; }
+    .groupbox { background: white; border: 1px solid #b5b5b5; border-radius: 6px; padding: 20px; margin-bottom: 20px; box-shadow: 0px 3px 8px rgba(0,0,0,0.08); }
+    .groupbox h3 { margin-top: 0; font-size: 16px; font-weight: bold; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    .form-row { display: flex; align-items: center; margin-bottom: 10px; }
+    .form-row label { width: 200px; font-weight: 500; }
+    .form-row input, .form-row select { flex: 1; padding: 6px; border: 1px solid #ccc; border-radius: 4px; }
+    .buttons { display: flex; gap: 10px; margin-top: 20px; }
+    button { padding: 10px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; flex: 1; }
+    .submit { background: #4CAF50; color: white; }
+    .clear { background: #f44336; color: white; }
+    .export { background: #2196F3; color: white; }
+    .hidden { display: none; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <form id="surveyForm">
+        <div class="groupbox">
+            <h3>IVG Product Survey</h3>
+            <div class="form-row">
+                <label>Business Unit:</label>
+                <select id="bu" name="bu">
+                    <option value="">Select</option>
+                    <option>BU1</option><option>BU2</option><option>BU3</option><option>BU4</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Sales Person:</label>
+                <input type="text" id="salesPerson" name="salesPerson">
+            </div>
+        </div>
+
+        <div class="groupbox">
+            <div class="form-row">
+                <label>Respondent Type:</label>
+                <select id="respondentType" name="respondentType" onchange="showSection()">
+                    <option value="">Select</option>
+                    <option>Individual Consumer</option>
+                    <option>Retail Shop</option>
+                    <option>Distributor / Wholesaler</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="consumer" class="groupbox hidden">
+            <h3>Individual Consumer Section</h3>
+            <div class="form-row"><label>Name:</label><input id="name" name="name"></div>
+            <div class="form-row"><label>City:</label><input id="city" name="city"></div>
+            <div class="form-row"><label>Age Group:</label>
+                <select id="age" name="age"><option>18–24</option><option>25–34</option><option>35–44</option><option>45+</option></select>
+            </div>
+            <div class="form-row"><label>Gender:</label>
+                <select id="gender" name="gender"><option>Male</option><option>Female</option><option>Other</option></select>
+            </div>
+            <div class="form-row"><label>Status:</label>
+                <select id="status" name="status"><option>Regular</option><option>Occasional</option><option>Ex-smoker</option></select>
+            </div>
+            <div class="form-row"><label>Duration:</label>
+                <select id="duration" name="duration"><option>&lt;6m</option><option>6-12m</option><option>1y+</option></select>
+            </div>
+            <div class="form-row"><label>Device:</label>
+                <select id="device" name="device"><option>Disposable</option><option>Liquids</option><option>Nic Pouches</option></select>
+            </div>
+            <div class="form-row"><label>Frequency:</label>
+                <select id="frequency" name="frequency"><option>Weekly</option><option>Monthly</option></select>
+            </div>
+            <div class="form-row"><label>Location:</label>
+                <select id="location" name="location"><option>Shop</option><option>Online</option><option>Supermarket</option></select>
+            </div>
+            <div class="form-row"><label>Favorite Flavor:</label><input id="flavor" name="flavor"></div>
+            <div class="form-row"><label>Nic Strength:</label><input id="nicotine" name="nicotine"></div>
+            <div class="form-row"><label>IVG Customer:</label><input id="ivg" name="ivg"></div>
+        </div>
+
+        <div id="shop" class="groupbox hidden">
+            <h3>Retail Shop Section</h3>
+            <div class="form-row"><label>Business Name:</label><input id="bizname" name="bizname"></div>
+            <div class="form-row"><label>City:</label><input id="shopcity" name="shopcity"></div>
+            <div class="form-row"><label>Years Selling:</label>
+                <select id="years" name="years"><option>&lt;1y</option><option>1-3y</option><option>3-5y</option><option>5y+</option></select>
+            </div>
+            <div class="form-row"><label>Products:</label>
+                <select id="products" name="products"><option>IVG</option><option>Lost Mary</option><option>E-liquids</option></select>
+            </div>
+            <div class="form-row"><label>Top Category:</label><input id="topcat" name="topcat"></div>
+            <div class="form-row"><label>Influence:</label>
+                <select id="influence" name="influence"><option>Price</option><option>Brand</option><option>Demand</option></select>
+            </div>
+            <div class="form-row"><label>Satisfaction:</label>
+                <select id="satisfaction" name="satisfaction"><option>Satisfied</option><option>Neutral</option><option>Dissatisfied</option></select>
+            </div>
+        </div>
+
+        <div id="distributor" class="groupbox hidden">
+            <h3>Distributor / Wholesaler Section</h3>
+            <div class="form-row"><label>Company Name:</label><input id="coname" name="coname"></div>
+            <div class="form-row"><label>City:</label><input id="distcity" name="distcity"></div>
+            <div class="form-row"><label>Regions:</label><input id="regions" name="regions"></div>
+            <div class="form-row"><label>Monthly Volume:</label><input id="volume" name="volume"></div>
+            <div class="form-row"><label>Factors:</label>
+                <select id="factors" name="factors"><option>Margin</option><option>Compliance</option></select>
+            </div>
+            <div class="form-row"><label>Impact:</label>
+                <select id="impact" name="impact"><option>Yes</option><option>No</option></select>
+            </div>
+            <div class="form-row"><label>TOP PRODUCTS:</label><input id="topprod" name="topprod"></div>
+            <div class="form-row"><label>TOP FLAVORS:</label><input id="topflav" name="topflav"></div>
+            <div class="form-row"><label>IVG USER:</label>
+                <select id="ivguser" name="ivguser"><option>Yes</option><option>No</option></select>
+            </div>
+            <div class="form-row"><label>IVG TOP FLAVOR:</label><input id="ivgflav" name="ivgflav"></div>
+        </div>
+
+        <div class="buttons">
+            <button type="button" class="submit hidden" id="submitBtn" onclick="submitForm()">Submit Survey</button>
+            <button type="button" class="clear" onclick="clearForm()">Clear Form</button>
+            <button type="button" class="export" onclick="exportExcel()">Export Excel</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // REPLACE THIS URL with your "Web App" URL after deploying the Apps Script
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxAkOfmD3TGh7lVGh8OzRLQeX5hUbPgcigKzIw9jY6nIlYNP7Xlpyt8zdss3d6aBpCh/exec";
+    const sheetID = "1x253q7fTa9wwcy77XJQINYHx2IhdTpNr7XflI7Cmn6M";
+
+    function showSection() {
+        const sections = ["consumer", "shop", "distributor"];
+        sections.forEach(s => document.getElementById(s).classList.add("hidden"));
+        document.getElementById("submitBtn").classList.add("hidden");
+
+        const type = document.getElementById("respondentType").value;
+        if(type === "Individual Consumer") document.getElementById("consumer").classList.remove("hidden");
+        else if(type === "Retail Shop") document.getElementById("shop").classList.remove("hidden");
+        else if(type === "Distributor / Wholesaler") document.getElementById("distributor").classList.remove("hidden");
+        
+        if(type) document.getElementById("submitBtn").classList.remove("hidden");
+    }
+
+    function submitForm() {
+        const btn = document.getElementById("submitBtn");
+        const form = document.getElementById("surveyForm");
+        
+        btn.disabled = true;
+        btn.innerText = "Processing...";
+
+        // Collect data using URLSearchParams for easier Google Script handling
+        const formData = new URLSearchParams(new FormData(form));
+
+        fetch(scriptURL, {
+            method: "POST",
+            mode: "no-cors", // Necessary for Google Script cross-domain
+            cache: "no-cache",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: formData.toString()
+        })
+        .then(() => {
+            alert("Data Saved Successfully!");
+            clearForm();
+        })
+        .catch(err => {
+            alert("Error: " + err.message);
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = "Submit Survey";
+        });
+    }
+
+    function clearForm() {
+        document.getElementById("surveyForm").reset();
+        showSection();
+    }
+
+    function exportExcel() {
+        window.open(`https://docs.google.com/spreadsheets/d/${"1x253q7fTa9wwcy77XJQINYHx2IhdTpNr7XflI7Cmn6M"}/export?format=xlsx`);
+    }
+</script>
+
+</body>
+</html>
